@@ -239,6 +239,27 @@ test('none overrides other values for the same directive', function (): void {
     );
 });
 
+test('none and an empty value apply to every directive in an array', function (): void {
+    $policy = new class implements Preset
+    {
+        public function configure(Policy $policy): void
+        {
+            $policy
+                ->add([Directive::SCRIPT, Directive::STYLE], Keyword::NONE)
+                ->add([Directive::UPGRADE_INSECURE_REQUESTS, Directive::BLOCK_ALL_MIXED_CONTENT], Value::NO_VALUE);
+        }
+    };
+
+    config(['csp.presets' => [$policy::class]]);
+
+    $headers = getResponseHeaders();
+
+    assertEquals(
+        'script-src \'none\';style-src \'none\';upgrade-insecure-requests;block-all-mixed-content',
+        $headers->get('Content-Security-Policy')
+    );
+});
+
 test('values override none value for the same directive', function (): void {
     $policy = new class implements Preset
     {

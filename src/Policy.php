@@ -28,7 +28,7 @@ class Policy
             if ($values === Value::NO_VALUE) {
                 $this->directives[$directive->value][] = Value::NO_VALUE;
 
-                return $this;
+                continue;
             }
 
             $values = array_filter(
@@ -42,7 +42,7 @@ class Policy
             if (in_array(Keyword::NONE, $values, true)) {
                 $this->directives[$directive->value] = [$this->sanitizeValue(Keyword::NONE)];
 
-                return $this;
+                continue;
             }
 
             $this->directives[$directive->value] = array_filter($this->directives[$directive->value] ?? [], function ($value) {
