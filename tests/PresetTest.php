@@ -20,6 +20,7 @@ it(
     }
 )->with([
     Presets\Basic::class,
+    Presets\A7sAnalytics::class,
     Presets\AdobeFonts::class,
     Presets\Alchemer::class,
     Presets\Algolia::class,
