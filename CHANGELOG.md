@@ -2,6 +2,17 @@
 
 All notable changes to `laravel-csp` will be documented in this file
 
+## 3.33.0 - 2026-12-16
+
+### What's changed
+
+- Fix `Policy::add()` so `Keyword::NONE` and `Value::NO_VALUE` apply to every directive in an array. Thanks to @mokshupadhyay in https://github.com/spatie/laravel-csp/pull/234.
+- Add the optional `A7sAnalytics` preset, allowing `https://a7s.ai` for scripts and connections without wildcards or `unsafe-inline`. Thanks to @liuxiaopai-ai in https://github.com/spatie/laravel-csp/pull/235.
+
+The A7s Analytics preset is opt-in. Dependency requirements and supported versions are unchanged.
+
+**Full changelog**: https://github.com/spatie/laravel-csp/compare/3.32.0...3.33.0
+
 ## 3.32.0 - 2026-11-25
 
 ### What's Changed
