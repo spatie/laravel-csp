@@ -36,9 +36,15 @@ class AddCspHeaders
         }
 
         if ($customPreset) {
-            $policy = Policy::create([$customPreset]);
+            $policy = Policy::create(
+                presets: [$customPreset],
+                reportUri: config('csp.report_uri'),
+                reportTo: config('csp.report_to'),
+            );
 
             $response->headers->set('Content-Security-Policy', $policy->getContents());
+
+            $this->addReportingEndpointsHeader($response);
 
             return $response;
         }

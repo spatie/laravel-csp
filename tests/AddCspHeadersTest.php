@@ -559,6 +559,28 @@ it('adds the Reporting-Endpoints header when reporting_endpoints is configured',
     );
 });
 
+it('reports violations of a preset passed to the route middleware', function (): void {
+    config([
+        'csp.report_uri' => 'https://example.com/csp-reports',
+        'csp.report_to' => 'csp-endpoint',
+        'csp.reporting_endpoints' => [
+            'csp-endpoint' => 'https://example.com/csp-reports',
+        ],
+    ]);
+
+    Route::get('other-route', fn (): string => 'ok')
+        ->middleware(AddCspHeaders::class.':'.Basic::class);
+
+    $headers = getResponseHeaders('other-route');
+
+    $cspHeader = $headers->get('Content-Security-Policy');
+
+    assertStringContainsString("default-src 'self'", $cspHeader);
+    assertStringContainsString('report-uri https://example.com/csp-reports', $cspHeader);
+    assertStringContainsString('report-to csp-endpoint', $cspHeader);
+    assertEquals('csp-endpoint="https://example.com/csp-reports"', $headers->get('Reporting-Endpoints'));
+});
+
 it('does not add the Reporting-Endpoints header when reporting_endpoints is empty', function (): void {
     config(['csp.reporting_endpoints' => []]);
 
