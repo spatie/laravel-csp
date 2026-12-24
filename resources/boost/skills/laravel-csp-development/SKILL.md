@@ -100,8 +100,9 @@ That preset replaces the whole configured policy: `presets`, `directives`, repor
 
 Use `app('csp-nonce')` to pass the nonce elsewhere, for example `@googlefonts(['nonce' => app('csp-nonce')])`.
 
-- Browsers ignore `'unsafe-inline'` when the same directive contains a nonce or hash. To rely on `Keyword::UNSAFE_INLINE`, set `CSP_NONCE_ENABLED=false`, which makes the policy less secure.
-- With nonces disabled, `csp-nonce` is not bound in the container, so remove `@cspNonce` and `app('csp-nonce')` from views.
+- Browsers ignore `'unsafe-inline'` when the same directive contains a nonce or hash.
+- Keep nonce protection enabled. Do not disable nonces or add `Keyword::UNSAFE_INLINE` to work around a blocked script or style.
+- Only add a nonce to trusted application templates. Never add nonces to user-supplied HTML or scripts, since the nonce authorizes that content to execute.
 - Nonces do not cover inline attributes such as `onclick="..."` or `style="..."`. Move those to scripts and stylesheets.
 - Do not cache full HTML responses containing nonces, as a nonce must be unique per request.
 
@@ -135,6 +136,8 @@ The nonce is generated the first time `csp-nonce` is resolved. Make sure that ha
 @php(app('csp-nonce'))
 @vite('resources/js/app.js')
 ```
+
+Do not call `Vite::useCspNonce()` again later in the request: the header and every authorized tag must use the same nonce. In long-running workers, initialize it for each request rather than once when the worker starts.
 
 ## Report-only mode and reporting
 

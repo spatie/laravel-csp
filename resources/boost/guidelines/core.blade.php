@@ -9,6 +9,7 @@ This package (`spatie/laravel-csp`) adds Content Security Policy headers to the 
 - Put app-specific sources in a class implementing `Spatie\Csp\Preset` and register it in the `presets` array, next to `Basic`.
 - Use the `Directive`, `Keyword`, `Scheme` and `Value` classes. Write `Keyword::SELF`, not the string `'self'`.
 - Prefer nonces over `Keyword::UNSAFE_INLINE` for inline scripts and styles.
+- Add nonces only to trusted application templates, never user-supplied HTML. Keep nonce-bearing HTML out of full-response caches and use the same nonce for the header and tags within each request.
 - Try out policy changes in `report_only_presets` before enforcing them.
 
 @verbatim
